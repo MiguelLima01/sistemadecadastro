@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caderno Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Botão hamburguer (mobile) -->
+  <button class="hamburger" id="btn-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- Overlay escuro (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark"><span class="logo-kanji">学</span></div>
+      <div class="logo-text">
+        <span class="logo-title">Caderno</span>
+        <span class="logo-sub">Digital</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-section="dashboard">◈ Visão Geral</button>
+      <button class="nav-btn" data-section="licoes">◉ Lições</button>
+      <button class="nav-btn" data-section="tarefas">◎ Tarefas</button>
+      <button class="nav-btn" data-section="provas">◆ Provas</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="usuario-info" id="usuario-info">
+        <span class="usuario-nome" id="usuario-nome">—</span>
+        <small class="usuario-label">logado como</small>
+      </div>
+      <div class="stats-mini">
+        <div class="stat-mini-item">
+          <span id="stat-tarefas-pendentes">0</span>
+          <small>pendentes</small>
+        </div>
+        <div class="stat-mini-item">
+          <span id="stat-provas-proximas">0</span>
+          <small>provas</small>
+        </div>
+      </div>
+      <button class="btn-sair" id="btn-sair">Sair</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section class="section active" id="section-dashboard">
+      <div class="section-header">
+        <div>
+          <h1>Visão Geral <span class="tag-jp">概要</span></h1>
+          <p class="section-desc">Tudo o que você precisa de um lugar só.</p>
+        </div>
+      </div>
+      <div class="cards-resumo">
+        <div class="card-resumo">
+          <div class="card-resumo-icon">◉</div>
+          <div class="card-resumo-info">
+            <span class="card-resumo-num" id="total-licoes">0</span>
+            <span class="card-resumo-label">Lições</span>
+          </div>
+        </div>
+        <div class="card-resumo">
+          <div class="card-resumo-icon">◎</div>
+          <div class="card-resumo-info">
+            <span class="card-resumo-num" id="total-tarefas">0</span>
+            <span class="card-resumo-label">Tarefas</span>
+          </div>
+        </div>
+        <div class="card-resumo">
+          <div class="card-resumo-icon">◆</div>
+          <div class="card-resumo-info">
+            <span class="card-resumo-num" id="total-provas">0</span>
+            <span class="card-resumo-label">Provas</span>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-listas">
+        <div class="lista-bloco">
+          <h3>Próximas Provas <span class="tag-jp">試験</span></h3>
+          <ul id="lista-provas-dash" class="lista-simples">
+            <li class="lista-vazia">Nenhuma prova cadastrada.</li>
+          </ul>
+        </div>
+        <div class="lista-bloco">
+          <h3>Tarefas Pendentes <span class="tag-jp">課題</span></h3>
+          <ul id="lista-tarefas-dash" class="lista-simples">
+            <li class="lista-vazia">Nenhuma tarefa pendente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIÇÕES -->
+    <section class="section" id="section-licoes">
+      <div class="section-header">
+        <div>
+          <h1>Lições <span class="tag-jp">授業</span></h1>
+          <p class="section-desc">Suas anotações de aula organizadas.</p>
+        </div>
+        <button class="btn-add" id="btn-add-licao">+ Nova Lição</button>
+      </div>
+      <div class="form-card hidden" id="form-licao">
+        <h3>Nova Lição</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Matéria</label>
+            <input type="text" id="licao-materia" placeholder="ex: Matemática" />
+          </div>
+          <div class="form-field">
+            <label>Tema / Conteúdo</label>
+            <input type="text" id="licao-tema" placeholder="ex: Equações do 2º grau" />
+          </div>
+          <div class="form-field">
+            <label>Data da Aula</label>
+            <input type="date" id="licao-data" />
+          </div>
+          <div class="form-field">
+            <label>Professor(a)</label>
+            <input type="text" id="licao-professor" placeholder="ex: Prof. Tanaka" />
+          </div>
+          <div class="form-field full">
+            <label>Anotações</label>
+            <textarea id="licao-anotacoes" placeholder="Resumo, dicas, observações..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-cancelar" id="btn-cancel-licao">Cancelar</button>
+          <button class="btn-salvar" id="btn-salvar-licao">Salvar Lição</button>
+        </div>
+      </div>
+      <ul class="lista-itens" id="lista-licoes">
+        <li class="lista-vazia">Nenhuma lição cadastrada ainda.</li>
+      </ul>
+    </section>
+
+    <!-- TAREFAS -->
+    <section class="section" id="section-tarefas">
+      <div class="section-header">
+        <div>
+          <h1>Tarefas <span class="tag-jp">課題</span></h1>
+          <p class="section-desc">Gerencie suas atividades e entregas.</p>
+        </div>
+        <button class="btn-add" id="btn-add-tarefa">+ Nova Tarefa</button>
+      </div>
+      <div class="tarefas-filtros">
+        <button class="btn-filtro active" data-filter="todas">Todas</button>
+        <button class="btn-filtro" data-filter="andamento">Em Andamento</button>
+        <button class="btn-filtro" data-filter="concluidas">Concluídas</button>
+        <button class="btn-filtro" data-filter="lixeira">🗑 Lixeira</button>
+      </div>
+      <div class="form-card hidden" id="form-tarefa">
+        <h3>Nova Tarefa</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Matéria</label>
+            <input type="text" id="tarefa-materia" placeholder="ex: Física" />
+          </div>
+          <div class="form-field">
+            <label>Descrição</label>
+            <input type="text" id="tarefa-descricao" placeholder="ex: Exercícios pág. 45-50" />
+          </div>
+          <div class="form-field">
+            <label>Entrega</label>
+            <input type="date" id="tarefa-entrega" />
+          </div>
+          <div class="form-field">
+            <label>Prioridade</label>
+            <select id="tarefa-prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Observações</label>
+            <textarea id="tarefa-obs" placeholder="Detalhes, referências..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-cancelar" id="btn-cancel-tarefa">Cancelar</button>
+          <button class="btn-salvar" id="btn-salvar-tarefa">Salvar Tarefa</button>
+        </div>
+      </div>
+      <ul class="lista-itens" id="lista-tarefas">
+        <li class="lista-vazia">Nenhuma tarefa cadastrada ainda.</li>
+      </ul>
+    </section>
+
+    <!-- PROVAS -->
+    <section class="section" id="section-provas">
+      <div class="section-header">
+        <div>
+          <h1>Provas <span class="tag-jp">試験</span></h1>
+          <p class="section-desc">Fique por dentro das suas datas de prova.</p>
+        </div>
+        <button class="btn-add" id="btn-add-prova">+ Nova Prova</button>
+      </div>
+      <div class="form-card hidden" id="form-prova">
+        <h3>Nova Prova</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Matéria</label>
+            <input type="text" id="prova-materia" placeholder="ex: Química" />
+          </div>
+          <div class="form-field">
+            <label>Data da Prova</label>
+            <input type="date" id="prova-data" />
+          </div>
+          <div class="form-field">
+            <label>Horário</label>
+            <input type="time" id="prova-horario" />
+          </div>
+          <div class="form-field">
+            <label>Local / Sala</label>
+            <input type="text" id="prova-local" placeholder="ex: Sala 203" />
+          </div>
+          <div class="form-field full">
+            <label>Conteúdo da Prova</label>
+            <textarea id="prova-conteudo" placeholder="Capítulos, tópicos que vão cair..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-cancelar" id="btn-cancel-prova">Cancelar</button>
+          <button class="btn-salvar" id="btn-salvar-prova">Salvar Prova</button>
+        </div>
+      </div>
+      <ul class="lista-itens" id="lista-provas">
+        <li class="lista-vazia">Nenhuma prova cadastrada ainda.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
